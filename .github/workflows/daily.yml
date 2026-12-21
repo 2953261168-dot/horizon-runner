@@ -1,7 +1,5 @@
 name: Horizon cloud daily
 on:
-  schedule:
-    - cron: '7,37 22-23,0-5 * * *'
   workflow_dispatch:
     inputs:
       edition:
@@ -21,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   daily:
-    if: github.event_name == 'workflow_dispatch' || vars.HORIZON_PRODUCTION_ENABLED == 'true'
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 100
     env:
